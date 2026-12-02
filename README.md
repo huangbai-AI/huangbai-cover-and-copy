@@ -1,15 +1,21 @@
-# Cover and Copy
+# 黄白封面与文案 · huangbai-cover-and-copy
 
-`Cover and Copy` 是一个用于 Codex 的本地 skill，可根据中文文案、视频脚本、大纲或文档内容生成高点击短视频封面和小红书配套文案，并支持可配置封面风格文档、固定人脸身份参考、竖版 3:4 与横版 16:9/4:3 延展。
+`huangbai-cover-and-copy` 是一个用于 Codex 的本地 skill，可根据中文文案、视频脚本、大纲或文档内容生成高点击短视频封面和小红书配套文案，并支持可配置封面风格文档、固定人脸身份参考、竖版 3:4 与横版 16:9/4:3 延展。
 
 ## 在 Codex 里使用
 
 这个仓库不是独立网页应用，也不是命令行工具；它的目标使用环境是 OpenAI Codex 的 skill 系统。
 
-在 Codex 中安装或放置到 skills 目录后，可以通过下面的方式触发：
+安装到 Codex 的技能目录：
+
+```bash
+git clone https://github.com/huangbai-AI/huangbai-cover-and-copy.git ~/.codex/skills/huangbai-cover-and-copy
+```
+
+在 Codex 中使用：
 
 ```text
-使用 Cover and Copy 技能
+使用 $huangbai-cover-and-copy 技能
 ```
 
 然后粘贴中文文案、视频脚本或大纲。封面生成前，skill 会读取 `references/cover-styles/` 里的可用风格文档并自动匹配最合适的风格，然后直接按规则生成 3 张竖版封面。需要横版时，再基于竖版母版延展为同系列横版；需要发布文案时，会生成小红书标题和 200 字左右正文。

@@ -1,9 +1,9 @@
 ---
-name: Cover and Copy
+name: huangbai-cover-and-copy
 description: 根据中文文案、视频脚本、大纲或文档内容生成高点击短视频封面和小红书配套文案，支持固定人脸身份参考、可配置封面风格文档、竖版 3:4 与横版 16:9/4:3 延展。适用于小红书、抖音、B 站封面、短视频首帧、爆款缩略图、标题和正文生成等场景。
 ---
 
-# Cover and Copy
+# 黄白封面与文案 · huangbai-cover-and-copy
 
 ## 核心目标
 
@@ -64,7 +64,7 @@ description: 根据中文文案、视频脚本、大纲或文档内容生成高�
 当任务要求“本人必须出镜”时，不要只停留在提示词约束，必须走真实传图链路：
 
 1. 检查 `assets/face/default-face.png` 是否存在；如果用户提供了新照片，优先使用新照片。
-2. 优先调用 `view_image`，例如读取 `/Users/a1/.codex/skills/cover-and-copy/assets/face/default-face.png`，把选定的人脸参考图作为真实图片载入当前对话上下文；这一动作是强制步骤，不允许仅在文字里描述“已参考人脸”来替代。
+2. 优先调用 `view_image`，例如读取 `/Users/a1/.codex/skills/huangbai-cover-and-copy/assets/face/default-face.png`，把选定的人脸参考图作为真实图片载入当前对话上下文；这一动作是强制步骤，不允许仅在文字里描述“已参考人脸”来替代。
 3. 载入图片上下文后，默认调用 Codex 内置 `image_gen` 生成封面，提示词必须显式写明“以上一张已载入的人脸参考图作为身份锚点，保持同一本人脸”。
 4. 只有当内置 `image_gen` 不可用、用户明确要求后台 API，或内置生图结果人脸稳定性不足时，再使用 `scripts/face_edit_cover.py`；它会把人脸图作为第一张 `--image` 真实上传到 OpenAI 图片编辑接口，并可附带风格参考图作为额外输入。
 5. 默认模型用 `gpt-image-2`；如果用户明确要求 `gpt-image-1.5`，或需要该模型特有参数，再切换模型。
@@ -76,13 +76,13 @@ description: 根据中文文案、视频脚本、大纲或文档内容生成高�
 当任务是“本人必须出镜”的封面图时，默认先执行对话上下文载入：
 
 ```text
-调用 view_image，读取 /Users/a1/.codex/skills/cover-and-copy/assets/face/default-face.png
+调用 view_image，读取 /Users/a1/.codex/skills/huangbai-cover-and-copy/assets/face/default-face.png
 ```
 
 然后优先调用 Codex 内置 `image_gen`，并在提示词里把“已载入的人脸参考图”写成身份硬约束，直接生成 3 张候选封面。如果内置 `image_gen` 不可用、用户明确要求后台 API，或需要兜底修复人脸稳定性，再执行：
 
 ```bash
-python /Users/a1/.codex/skills/cover-and-copy/scripts/face_edit_cover.py \
+python /Users/a1/.codex/skills/huangbai-cover-and-copy/scripts/face_edit_cover.py \
   --prompt "这里放最终封面提示词" \
   --style "读取自动匹配或用户指定的 references/cover-styles/<style>.md 后填写风格名称和视觉语法" \
   --lighting "填写匹配风格文档里的光线要求" \
